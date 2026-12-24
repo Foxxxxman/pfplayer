@@ -1,0 +1,65 @@
+# PaulaFrame (pfplayer) 0.2.1
+
+ProTracker modules and sound effects for the Amiga, 68000 and up, for your own games and demos.
+[Deutsch weiter unten](#deutsch)
+
+**Download: [PaulaFrame-0.2.1.zip](PaulaFrame-0.2.1.zip)**
+
+- Offers the calls of ptplayer 6.4 by Frank Wille (phx): `mt_install`, `mt_init`, `mt_playfx` and so on, with the same
+  registers. A program switches by linking another object file.
+- Contains no code from ptplayer. It was written from scratch in 68000 assembler, from the public manual and from how the
+  finished program behaves.
+- Works with and without AmigaOS. Examples in C (vbcc and gcc) and assembler.
+- Extras: request numbers for effects, choice of left or right side, lowering the music during important effects, a clean way
+  to let effects finish.
+- Includes PFPlay, a small module player for Workbench and Shell, and a disk that boots on the A500 and A1200.
+
+The ZIP holds object files, header, documentation and examples. **The source code of the player is not included at the
+moment.**
+
+## CPU time
+
+Share of a PAL frame in percent, lower is better. Average of 14 test songs of my own, effects with automatic voice.
+Measured in the emulator (FS-UAE, original Kickstart ROMs), not on real hardware.
+
+| | A500, 68000: ptplayer 6.4 | pfplayer 0.2.1 | A1200 without Fast RAM: ptplayer 6.4 | pfplayer 0.2.1 |
+|---|---:|---:|---:|---:|
+| music only | 1.74 | **1.08** | 0.90 | **0.59** |
+| + 12 effects per second | 2.07 | **1.49** | 1.10 | **0.77** |
+| + 50 effects per second | 3.29 | **2.24** | 1.79 | **1.18** |
+| + 200 effects per second | 5.63 | **5.16** | 2.95 | **2.53** |
+
+## Good to know
+
+- This is a pre-1.0 version. Reports from real machines are very welcome: machine, CPU, Kickstart version, and what sounded
+  or looked wrong.
+- PaulaFrame follows ProTracker. Tremolo (7xy) and vibrato with volume slide (6xy) sound slightly different than with ptplayer.
+  If you tuned your song for that, link one of the `ptplayerklang` objects.
+- Made with the help of AI (Claude). If you write your program with an AI, give it `include/paulaframe.h` and `REFERENCE.txt`.
+
+## Free for everyone
+
+Use it, sell your game with it, pass it on. You don't have to ask, pay or credit anyone. See [LICENSE.txt](LICENSE.txt).
+
+Thanks to Frank Wille (phx) for ptplayer, which set the bar, and for his work on vasm and vlink, and to Volker Barthelmann for
+vbcc and vasm.
+
+---
+
+## Deutsch
+
+ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele und Demos.
+
+**Herunterladen: [PaulaFrame-0.2.1.zip](PaulaFrame-0.2.1.zip)**, Anleitung in `LIESMICH.txt`, alle Aufrufe in `REFERENZ.txt`.
+
+- Bietet die Aufrufe von ptplayer 6.4 von Frank Wille (phx) mit denselben Registern. Ein Programm wechselt, indem es eine andere
+  Objektdatei linkt.
+- Enthält keinen Code von ptplayer. Der Player ist neu in 68000-Assembler geschrieben, nach dem öffentlichen Handbuch und dem
+  Verhalten des fertigen Programms.
+- Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
+- Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
+- Der Quelltext des Players ist im Moment nicht dabei.
+- Noch keine 1.0. Die Tabelle oben stammt aus dem Emulator. Rückmeldungen von echten Rechnern sind sehr willkommen.
+
+**Frei für jedermann:** benutzen, ins eigene Spiel einbauen, verkaufen, weitergeben. Niemand muss fragen, bezahlen oder jemanden
+nennen. Der Text steht in [LICENSE.txt](LICENSE.txt).
