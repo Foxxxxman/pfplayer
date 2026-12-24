@@ -19,8 +19,20 @@ moment.**
 
 ## CPU time
 
-Share of a PAL frame in percent, lower is better. Average of 14 test songs of my own, effects with automatic voice.
-Measured in the emulator (FS-UAE, original Kickstart ROMs), not on real hardware.
+Share of a PAL frame in percent, lower is better. Effects with automatic voice.
+
+**Real A4000 with 68060** (Kickstart 47.102, normal Workbench, caches on, 24 December 2026), average of 9 test songs of my own:
+
+| | ptplayer 6.4 | pfplayer 0.2.1 |
+|---|---:|---:|
+| music only | 0.201 | **0.160** |
+| + 12 effects per second | 0.259 | **0.253** |
+| + 50 effects per second | 0.333 | **0.271** |
+| + 200 effects per second | **0.445** | 0.507 |
+
+With four new effects in every single frame ptplayer is still ahead on this machine.
+
+**Emulator** (FS-UAE, original Kickstart ROMs), average of 14 test songs of my own:
 
 | | A500, 68000: ptplayer 6.4 | pfplayer 0.2.1 | A1200 without Fast RAM: ptplayer 6.4 | pfplayer 0.2.1 |
 |---|---:|---:|---:|---:|
@@ -59,7 +71,8 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
 - Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
 - Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
 - Der Quelltext des Players ist im Moment nicht dabei.
-- Noch keine 1.0. Die Tabelle oben stammt aus dem Emulator. Rückmeldungen von echten Rechnern sind sehr willkommen.
+- Noch keine 1.0. Oben stehen Messwerte von einem echten A4000 mit 68060 und aus dem Emulator (A500, A1200). Rückmeldungen von
+  anderen echten Rechnern sind sehr willkommen.
 
 **Frei für jedermann:** benutzen, ins eigene Spiel einbauen, verkaufen, weitergeben. Niemand muss fragen, bezahlen oder jemanden
 nennen. Der Text steht in [LICENSE.txt](LICENSE.txt).
