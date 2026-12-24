@@ -19,20 +19,23 @@ moment.**
 
 ## CPU time
 
-Share of a PAL frame in percent, lower is better. Effects with automatic voice.
+Share of a PAL frame in percent, lower is better.
 
 **Real A4000 with 68060** (Kickstart 47.102, normal Workbench, caches on, 24 December 2026), average of 9 test songs of my own:
 
 | | ptplayer 6.4 | pfplayer 0.2.1 |
 |---|---:|---:|
 | music only | 0.201 | **0.160** |
-| + 12 effects per second | 0.259 | **0.253** |
-| + 50 effects per second | 0.333 | **0.271** |
-| + 200 effects per second | **0.445** | 0.507 |
+| + 12 effects per second | 0.259 | **0.250** |
+| + 50 effects per second | 0.335 | **0.284** |
+| + 200 effects per second, 50 on each voice | 0.528 | **0.474** |
+| + 200 effects per second, automatic voice | **0.440** | 0.502 |
+| &nbsp;&nbsp;&nbsp;of these audible, each on a voice of its own | 54 of 200 | **187 of 200** |
 
-With four new effects in every single frame ptplayer is still ahead on this machine.
+The first three rows use the automatic voice. In the last case four effects are requested at the same moment. ptplayer mostly
+gives them the same voice, so the last one is heard and more voices stay with the music. pfplayer spreads them over the voices.
 
-**Emulator** (FS-UAE, original Kickstart ROMs), average of 14 test songs of my own:
+**Emulator** (FS-UAE, original Kickstart ROMs), average of 14 test songs of my own, automatic voice:
 
 | | A500, 68000: ptplayer 6.4 | pfplayer 0.2.1 | A1200 without Fast RAM: ptplayer 6.4 | pfplayer 0.2.1 |
 |---|---:|---:|---:|---:|
