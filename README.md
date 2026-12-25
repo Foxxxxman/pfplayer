@@ -59,6 +59,9 @@ I am still missing figures from real machines, above all A500, A600, A1200 and A
 With a 68040 or 68060 it is better to start `PFTest` from the hard disk, because the data cache usually stays off when you boot
 from the disk. The figures are then also written to `PF-Result.txt`.
 
+Update of 25 December 2026: the test (now "PF-Test 2") always measures at the normal frame rate of your Amiga and shows it above
+the table, for example 49.9 Hz. If your table shows no frame rate, please download it again.
+
 ## Good to know
 
 - This is a pre-1.0 version. Reports from real machines are very welcome: machine, CPU, Kickstart version, and what sounded
@@ -88,7 +91,8 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
   Verhalten des fertigen Programms.
 - **Messdiskette: [PF-Test-0.2.1.zip](PF-Test-0.2.1.zip)** zeigt, wie schnell der Player auf deinem Amiga ist. `PF_TEST.adf` auf eine
   Diskette oder den Gotek kopieren, damit starten, rund 2 Minuten warten und die Tabelle fotografieren. Mit 68040 oder 68060
-  besser `PFTest` von der Festplatte starten. Werte von echten Rechnern gern ins Forum oder hier als
+  besser `PFTest` von der Festplatte starten. Steht über der Tabelle keine Bildrate (zum Beispiel 49.9 Hz), ist es noch die erste
+  Fassung, dann bitte neu herunterladen. Werte von echten Rechnern gern ins Forum oder hier als
   [Issue](https://github.com/Foxxxxman/pfplayer/issues).
 - Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
 - Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
