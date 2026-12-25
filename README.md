@@ -5,6 +5,8 @@ ProTracker modules and sound effects for the Amiga, 68000 and up, for your own g
 
 **Download: [PaulaFrame-0.2.1.zip](PaulaFrame-0.2.1.zip)**
 
+**Test disk: [PF-Test-0.2.1.zip](PF-Test-0.2.1.zip)**, shows how fast the player is on your Amiga, see [below](#help-with-measuring)
+
 - Offers the calls of ptplayer 6.4 by Frank Wille (phx): `mt_install`, `mt_init`, `mt_playfx` and so on, with the same
   registers. A program switches by linking another object file.
 - Contains no code from ptplayer. It was written from scratch in 68000 assembler, from the public manual and from how the
@@ -44,6 +46,19 @@ gives them the same voice, so the last one is heard and more voices stay with th
 | + 50 effects per second | 3.29 | **2.24** | 1.79 | **1.18** |
 | + 200 effects per second | 5.63 | **5.16** | 2.95 | **2.53** |
 
+## Help with measuring
+
+I am still missing figures from real machines, above all A500, A600, A1200 and A2000, with and without accelerator.
+[PF-Test-0.2.1.zip](PF-Test-0.2.1.zip) holds a small test disk for that:
+
+1. Write `PF_TEST.adf` to a disk or copy it to your Gotek and boot the Amiga from it. Kickstart 1.3 and 512 KB Chip RAM are enough.
+2. Wait about 2 minutes and do not press anything. The screen turns green, you hear music and many effects.
+3. Take a photo of the table and post it in the forum or as an [issue](https://github.com/Foxxxxman/pfplayer/issues) here, with
+   the name of your machine and accelerator.
+
+With a 68040 or 68060 it is better to start `PFTest` from the hard disk, because the data cache usually stays off when you boot
+from the disk. The figures are then also written to `PF-Result.txt`.
+
 ## Good to know
 
 - This is a pre-1.0 version. Reports from real machines are very welcome: machine, CPU, Kickstart version, and what sounded
@@ -71,6 +86,10 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
   Objektdatei linkt.
 - Enthält keinen Code von ptplayer. Der Player ist neu in 68000-Assembler geschrieben, nach dem öffentlichen Handbuch und dem
   Verhalten des fertigen Programms.
+- **Messdiskette: [PF-Test-0.2.1.zip](PF-Test-0.2.1.zip)** zeigt, wie schnell der Player auf deinem Amiga ist. `PF_TEST.adf` auf eine
+  Diskette oder den Gotek kopieren, damit starten, rund 2 Minuten warten und die Tabelle fotografieren. Mit 68040 oder 68060
+  besser `PFTest` von der Festplatte starten. Werte von echten Rechnern gern ins Forum oder hier als
+  [Issue](https://github.com/Foxxxxman/pfplayer/issues).
 - Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
 - Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
 - Der Quelltext des Players ist im Moment nicht dabei.
