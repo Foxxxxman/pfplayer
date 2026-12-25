@@ -7,8 +7,8 @@ ProTracker modules and sound effects for the Amiga, 68000 and up, for your own g
 
 **Test disk: [PF-Test-0.2.1.zip](PF-Test-0.2.1.zip)**, shows how fast the player is on your Amiga, see [below](#help-with-measuring)
 
-- Offers the calls of ptplayer 6.4 by Frank Wille (phx): `mt_install`, `mt_init`, `mt_playfx` and so on, with the same
-  registers. A program switches by linking another object file.
+- Offers the calls of ptplayer 6.4: `mt_install`, `mt_init`, `mt_playfx` and so on, with the same registers. A program switches
+  by linking another object file.
 - Contains no code from ptplayer. It was written from scratch in 68000 assembler, from the public manual and from how the
   finished program behaves.
 - Works with and without AmigaOS. Examples in C (vbcc and gcc) and assembler.
@@ -36,6 +36,18 @@ Share of a PAL frame in percent, lower is better.
 
 The first three rows use the automatic voice. In the last case four effects are requested at the same moment. ptplayer mostly
 gives them the same voice, so the last one is heard and more voices stay with the music. pfplayer spreads them over the voices.
+
+**Real A1200 with 68040** (Warp1240 accelerator, AmigaOS 3.2.3, graphics card Workbench, caches on), measured by a forum member with
+PF-Test 2 on 25 December 2026, 9 test songs, average and most expensive frame:
+
+| pfplayer 0.2.1 | 25 MHz: average | peak | 50 MHz: average | peak |
+|---|---:|---:|---:|---:|
+| music only | 0.085 | 0.44 | 0.060 | 0.31 |
+| + 12 effects per second | 0.117 | 0.51 | 0.078 | 0.32 |
+| + 50 effects per second | 0.198 | 0.44 | 0.137 | 0.28 |
+| + 200 effects per second, automatic voice | 0.478 | 0.86 | 0.334 | 0.53 |
+| + 200 effects per second, 50 on each voice | 0.394 | 0.65 | 0.293 | 0.44 |
+
 
 **Emulator** (FS-UAE, original Kickstart ROMs), average of 14 test songs of my own, automatic voice:
 
@@ -74,8 +86,7 @@ the table, for example 49.9 Hz. If your table shows no frame rate, please downlo
 
 Use it, sell your game with it, pass it on. You don't have to ask, pay or credit anyone. See [LICENSE.txt](LICENSE.txt).
 
-Thanks to Frank Wille (phx) for ptplayer, which set the bar, and for his work on vasm and vlink, and to Volker Barthelmann for
-vbcc and vasm.
+Built with vasm, vlink and vbcc. Thanks to their authors.
 
 ---
 
@@ -85,8 +96,7 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
 
 **Herunterladen: [PaulaFrame-0.2.1.zip](PaulaFrame-0.2.1.zip)**, Anleitung in `LIESMICH.txt`, alle Aufrufe in `REFERENZ.txt`.
 
-- Bietet die Aufrufe von ptplayer 6.4 von Frank Wille (phx) mit denselben Registern. Ein Programm wechselt, indem es eine andere
-  Objektdatei linkt.
+- Bietet die Aufrufe von ptplayer 6.4 mit denselben Registern. Ein Programm wechselt, indem es eine andere Objektdatei linkt.
 - Enthält keinen Code von ptplayer. Der Player ist neu in 68000-Assembler geschrieben, nach dem öffentlichen Handbuch und dem
   Verhalten des fertigen Programms.
 - **Messdiskette: [PF-Test-0.2.1.zip](PF-Test-0.2.1.zip)** zeigt, wie schnell der Player auf deinem Amiga ist. `PF_TEST.adf` auf eine
@@ -97,7 +107,8 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
 - Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
 - Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
 - Der Quelltext des Players ist im Moment nicht dabei.
-- Noch keine 1.0. Oben stehen Messwerte von einem echten A4000 mit 68060 und aus dem Emulator (A500, A1200). Rückmeldungen von
+- Noch keine 1.0. Oben stehen Messwerte von einem echten A4000 mit 68060, einem echten A1200 mit 68040
+  und aus dem Emulator (A500, A1200). Rückmeldungen von
   anderen echten Rechnern sind sehr willkommen.
 
 **Frei für jedermann:** benutzen, ins eigene Spiel einbauen, verkaufen, weitergeben. Niemand muss fragen, bezahlen oder jemanden
