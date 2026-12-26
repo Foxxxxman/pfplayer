@@ -1,11 +1,11 @@
-# PaulaFrame (pfplayer) 0.2.3
+# PaulaFrame (pfplayer) 0.2.4
 
 ProTracker modules and sound effects for the Amiga, 68000 and up, for your own games and demos.
 [Deutsch weiter unten](#deutsch)
 
-**Download: [PaulaFrame-0.2.3.zip](PaulaFrame-0.2.3.zip)**
+**Download: [PaulaFrame-0.2.4.zip](PaulaFrame-0.2.4.zip)**
 
-**Test disk: [PF-Test-0.2.3.zip](PF-Test-0.2.3.zip)**, shows how fast the player is on your Amiga, see [below](#help-with-measuring)
+**Test disk: [PF-Test-0.2.4.zip](PF-Test-0.2.4.zip)**, shows how fast the player is on your Amiga, see [below](#help-with-measuring)
 
 - Offers the calls of ptplayer 6.4: `mt_install`, `mt_init`, `mt_playfx` and so on, with the same registers. A program switches
   by linking another object file.
@@ -19,14 +19,15 @@ ProTracker modules and sound effects for the Amiga, 68000 and up, for your own g
 The ZIP holds object files, header, documentation and examples. **The source code of the player is not included at the
 moment.**
 
-## New in 0.2.3
+## New in 0.2.4
 
-- **Network and sound cards on interrupt 6:** if such a card called while the player owned the hardware, the program could stand
-  still. Now the driver of the card gets its interrupt and the music goes on. Tested on a real A4000 with a graphics and network
-  card. If your Amiga has a network or sound card, please replace 0.2.1.
-- Several effects in a row also spread over the voices at 60 Hz. Before, a new effect could cut off the one started just before.
-- Choosing the voice and starting effects costs less time.
-- The calls stay the same: link the new object file, that is all.
+- **Many sound effects cost less in the most expensive frame:** in the emulator 11 to 19 % less on the A500 and A1200 with 200
+  effects per second, and 19 % less on the A500 with 12. Notes hidden by an effect are worked out only when they are needed.
+- A rare case is fixed: an effect could take the voice of a looped note although another voice was a better choice.
+- The code is about 3 KB larger. The calls stay the same: link the new object file, that is all.
+
+If your Amiga has a network or sound card, please replace 0.2.1. Since 0.2.3 the driver of such a card gets its interrupt (6)
+while the player owns the hardware, before that the program could stand still.
 
 ## CPU time
 
@@ -47,8 +48,9 @@ made for PaulaFrame:
 The first three rows use the automatic voice. In the last case four effects are requested at the same moment. ptplayer mostly
 gives them the same voice, so the last one is heard and more voices stay with the music. pfplayer spreads them over the voices.
 
-Version 0.2.3 ran on the same A4000 with PF-Test: 0.2 to 0.5 % on average, 0.73 % in the most expensive frame, 186 of 200 effects
-on a voice of their own. PF-Test measures in another way, so please do not compare these figures with the table above.
+Version 0.2.4 ran on the same A4000 with PF-Test on 26 December 2026: 0.2 to 0.5 % on average, 0.73 % in the most expensive frame,
+186 of 200 effects on a voice of their own, the same as 0.2.3. PF-Test measures in another way, so please do not compare these
+figures with the table above.
 
 **Real A1200 with 68040** (Warp1240 accelerator, AmigaOS 3.2.3, graphics card Workbench, caches on), measured by a forum member with
 PF-Test 2 on 25 December 2026, 9 test songs, average and most expensive frame:
@@ -63,29 +65,29 @@ PF-Test 2 on 25 December 2026, 9 test songs, average and most expensive frame:
 
 **Emulator** (FS-UAE, original Kickstart ROMs), the same 9 test songs, average and most expensive frame:
 
-| A500, 68000 | ptplayer 6.4: average | peak | pfplayer 0.2.3: average | peak |
+| A500, 68000 | ptplayer 6.4: average | peak | pfplayer 0.2.4: average | peak |
 |---|---:|---:|---:|---:|
-| music only | 1.629 | 6.35 | **0.976** | **5.15** |
-| + 12 effects per second | 1.959 | **7.13** | **1.356** | 7.51 |
-| + 50 effects per second | 3.162 | 6.93 | **2.134** | **5.68** |
-| + 200 effects per second, automatic voice | 5.347 | **8.24** | **4.834** | 9.92 |
-| + 200 effects per second, 50 on each voice | 4.511 | **6.31** | **4.091** | 7.80 |
+| music only | 1.629 | 6.35 | **0.983** | **5.22** |
+| + 12 effects per second | 1.959 | 7.13 | **1.375** | **6.23** |
+| + 50 effects per second | 3.162 | 6.93 | **2.140** | **5.22** |
+| + 200 effects per second, automatic voice | 5.347 | **8.24** | **4.683** | 8.31 |
+| + 200 effects per second, 50 on each voice | 4.511 | **6.31** | **4.077** | 6.33 |
 
-| A1200, 68020, without Fast RAM | ptplayer 6.4: average | peak | pfplayer 0.2.3: average | peak |
+| A1200, 68020, without Fast RAM | ptplayer 6.4: average | peak | pfplayer 0.2.4: average | peak |
 |---|---:|---:|---:|---:|
-| music only | 0.858 | 3.22 | **0.535** | **2.72** |
-| + 12 effects per second | 1.046 | 3.85 | **0.723** | **3.18** |
-| + 50 effects per second | 1.758 | 3.72 | **1.217** | **3.01** |
-| + 200 effects per second, automatic voice | 2.820 | **4.42** | **2.482** | 5.03 |
-| + 200 effects per second, 50 on each voice | 2.291 | **3.20** | 2.283 | 4.14 |
+| music only | 0.858 | 3.22 | **0.557** | **2.74** |
+| + 12 effects per second | 1.046 | 3.85 | **0.764** | **2.83** |
+| + 50 effects per second | 1.758 | 3.72 | **1.258** | **2.99** |
+| + 200 effects per second, automatic voice | 2.820 | **4.42** | **2.446** | 4.57 |
+| + 200 effects per second, 50 on each voice | 2.291 | **3.20** | **2.155** | 3.35 |
 
-In these two tables the average is never higher than with ptplayer. The most expensive single frame still is with 200 effects per
-second, on the A500 also with 12.
+In these two tables the average is lower in every line. The most expensive single frame is lower up to 50 effects per second. With
+200 effects per second it is about the same on the A500 and slightly higher on the A1200.
 
 ## Help with measuring
 
 Figures from real machines are still needed, above all A500, A600, A1200 and A2000, with and without accelerator.
-[PF-Test-0.2.3.zip](PF-Test-0.2.3.zip) holds a small test disk for that:
+[PF-Test-0.2.4.zip](PF-Test-0.2.4.zip) holds a small test disk for that:
 
 1. Write `PF_TEST.adf` to a disk or copy it to your Gotek and boot the Amiga from it. Kickstart 1.3 and 512 KB Chip RAM are enough.
 2. Wait about 2 minutes and do not press anything. The screen turns green, nine boxes show the progress,
@@ -119,21 +121,21 @@ Built with vasm, vlink and vbcc. Thanks to their authors.
 
 ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele und Demos.
 
-**Herunterladen: [PaulaFrame-0.2.3.zip](PaulaFrame-0.2.3.zip)**, Anleitung in `LIESMICH.txt`, alle Aufrufe in `REFERENZ.txt`.
+**Herunterladen: [PaulaFrame-0.2.4.zip](PaulaFrame-0.2.4.zip)**, Anleitung in `LIESMICH.txt`, alle Aufrufe in `REFERENZ.txt`.
 
 - Bietet die Aufrufe von ptplayer 6.4 mit denselben Registern. Ein Programm wechselt, indem es eine andere Objektdatei linkt.
 - Enthält keinen Code von ptplayer. Der Player ist neu in 68000-Assembler geschrieben, nach dem öffentlichen Handbuch und dem
   Verhalten des fertigen Programms.
-- **Messdiskette: [PF-Test-0.2.3.zip](PF-Test-0.2.3.zip)** zeigt, wie schnell der Player auf deinem Amiga ist. `PF_TEST.adf` auf eine
+- **Messdiskette: [PF-Test-0.2.4.zip](PF-Test-0.2.4.zip)** zeigt, wie schnell der Player auf deinem Amiga ist. `PF_TEST.adf` auf eine
   Diskette oder den Gotek kopieren, damit starten, rund 2 Minuten warten und die Tabelle fotografieren. Mit 68040 oder 68060
   besser `PFTest` von der Festplatte starten. Werte von echten Rechnern gern ins Forum oder hier als
   [Issue](https://github.com/Foxxxxman/pfplayer/issues).
 - Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
 - Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
-- Neu in 0.2.3: Meldet sich eine Netzwerk- oder Soundkarte über Interrupt 6, während der Player die Hardware besitzt, bekommt
-  ihr Treiber den Interrupt, und die Musik läuft weiter. Vorher konnte das Programm stehen bleiben. Mit so einer Karte bitte
-  0.2.1 ersetzen. Mehrere Effekte kurz nacheinander verteilen sich jetzt auch bei 60 Hz auf die Stimmen, und Effekte kosten
-  weniger Rechenzeit. Die Aufrufe bleiben gleich.
+- Neu in 0.2.4: Mit vielen Soundeffekten kostet das teuerste einzelne Bild weniger Rechenzeit, im Emulator auf A500 und A1200
+  11 bis 19 % weniger mit 200 Effekten je Sekunde. Noten, die gerade ein Effekt verdeckt, werden erst ausgerechnet, wenn sie
+  gebraucht werden. Ein seltener Fehler bei der Wahl der Stimme ist behoben. Der Code ist rund 3 KB größer, die Aufrufe bleiben
+  gleich. Mit einer Netzwerk- oder Soundkarte bitte 0.2.1 ersetzen (seit 0.2.3 bekommt ihr Treiber Interrupt 6 weiter).
 - Der Quelltext des Players ist im Moment nicht dabei.
 - Noch keine 1.0. Oben stehen Messwerte von einem echten A4000 mit 68060, einem echten A1200 mit 68040
   und aus dem Emulator (A500, A1200). Rückmeldungen von

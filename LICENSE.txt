@@ -1,4 +1,4 @@
-PaulaFrame (pfplayer) 0.2.1 - free for everyone
+PaulaFrame (pfplayer) 0.2.4 - free for everyone
 ===============================================
 
 Everyone may use, copy, change and pass on the files in this package, for any
@@ -11,7 +11,7 @@ The files come as they are, without any warranty. Nobody is liable for damage
 that results from using them.
 
 
-PaulaFrame (pfplayer) 0.2.1 - frei für jedermann
+PaulaFrame (pfplayer) 0.2.4 - frei für jedermann
 ================================================
 
 Jeder darf die Dateien in diesem Paket benutzen, kopieren, verändern und
