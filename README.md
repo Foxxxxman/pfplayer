@@ -41,6 +41,7 @@ What it costs, average share of a PAL frame in percent, music and effects togeth
 - Mixed effects are a little quieter because they share one voice. Fewer effects at once or quieter music make up for it.
 - All mixed effects come from the same side.
 - The sounds are converted once while loading, on an A500 in about 0.7 seconds per second of sound (11 kHz).
+- Converted sounds can live in Fast RAM. The mixer itself only needs 1 KB of Chip RAM, or 2 KB at 22 kHz.
 - The mixer is in two extra object files, `paulaframe_mixer.o` and `paulaframe_os_mixer.o`, with an example in `mixer.c`. If you do
   not need it, there is nothing to update: the other twelve object files are the same as in 0.2.4.
 
@@ -157,7 +158,8 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
   wie bisher. In PF-Mix mit rund 8 Effekten je Sekunde klangen ohne Mischer 63 von 92 Effekten nicht bis zum Ende, mit Mischer
   alle 92 (Emulator). Das kostet Rechenzeit, im Mittel zusammen mit der Musik: echter A4000 mit 68060 0,7 statt 0,4 %, A1200 3,1
   statt 1,5 %, A500 6,6 statt 3,1 % (beide Emulator, 11 kHz). Gemischte Effekte sind etwas leiser und kommen alle von derselben
-  Seite. Der Mischer steckt in zwei zusätzlichen Objektdateien, die übrigen zwölf sind seit 0.2.4 unverändert.
+  Seite. Umgerechnete Klänge dürfen im Fast-RAM liegen, der Mischer selbst braucht nur 1 KB Chip-RAM, bei 22 kHz 2 KB.
+  Der Mischer steckt in zwei zusätzlichen Objektdateien, die übrigen zwölf sind seit 0.2.4 unverändert.
 - **Hörprobe: [PF-Mix-0.3.0.zip](PF-Mix-0.3.0.zip)** macht den Unterschied hörbar und misst ihn. `PFMix` doppelt anklicken oder mit
   `PF_MIX.adf` starten (Kickstart 1.3, 1 MB Speicher).
 - Mit einer Netzwerk- oder Soundkarte bitte 0.2.1 ersetzen (seit 0.2.3 bekommt ihr Treiber Interrupt 6 weiter).
