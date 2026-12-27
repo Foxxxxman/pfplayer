@@ -1,11 +1,13 @@
-# PaulaFrame (pfplayer) 0.2.4
+# PaulaFrame (pfplayer) 0.3.0
 
 ProTracker modules and sound effects for the Amiga, 68000 and up, for your own games and demos.
 [Deutsch weiter unten](#deutsch)
 
-**Download: [PaulaFrame-0.2.4.zip](PaulaFrame-0.2.4.zip)**
+**Download: [PaulaFrame-0.3.0.zip](PaulaFrame-0.3.0.zip)**
 
 **Test disk: [PF-Test-0.2.4.zip](PF-Test-0.2.4.zip)**, shows how fast the player is on your Amiga, see [below](#help-with-measuring)
+
+**Hear the effect mixer: [PF-Mix-0.3.0.zip](PF-Mix-0.3.0.zip)**, for disk and hard disk, see [below](#new-in-030-the-effect-mixer)
 
 - Offers the calls of ptplayer 6.4: `mt_install`, `mt_init`, `mt_playfx` and so on, with the same registers. A program switches
   by linking another object file.
@@ -14,17 +16,36 @@ ProTracker modules and sound effects for the Amiga, 68000 and up, for your own g
 - Works with and without AmigaOS. Examples in C (vbcc and gcc) and assembler.
 - Extras: request numbers for effects, choice of left or right side, lowering the music during important effects, a clean way
   to let effects finish.
+- Effect mixer (new, optional): up to four sound effects at once on one voice.
 - Includes PFPlay, a small module player for Workbench and Shell, and a disk that boots on the A500 and A1200.
 
 The ZIP holds object files, header, documentation and examples. **The source code of the player is not included at the
 moment.**
 
-## New in 0.2.4
+## New in 0.3.0: the effect mixer
 
-- **Many sound effects cost less in the most expensive frame:** in the emulator 11 to 19 % less on the A500 and A1200 with 200
-  effects per second, and 19 % less on the A500 with 12. Notes hidden by an effect are worked out only when they are needed.
-- A rare case is fixed: an effect could take the voice of a looped note although another voice was a better choice.
-- The code is about 3 KB larger. The calls stay the same: link the new object file, that is all.
+Up to four sound effects play at once on one Paula voice. They are started with the same calls as before.
+
+Without the mixer each effect needs a voice of its own. When much is going on, the music loses several voices or the effects cut
+each other off. In PF-Mix, with about 8 effects per second, 63 of 92 effects did not sound to their end (emulator). With the mixer
+all 92 did, and mixed effects never take more than one voice from the music.
+
+What it costs, average share of a PAL frame in percent, music and effects together:
+
+| | music only | effects as before | mixed, 11 kHz | mixed, 22 kHz |
+|---|---:|---:|---:|---:|
+| A4000 with 68060, real | 0.29 | 0.38 | 0.71 | 1.12 |
+| A1200, 68020, without Fast RAM, emulator | 1.09 | 1.50 | 3.15 | 4.01 |
+| A500, 68000, emulator | 2.10 | 3.05 | 6.60 | 8.60 |
+
+- Mixed effects are a little quieter because they share one voice. Fewer effects at once or quieter music make up for it.
+- All mixed effects come from the same side.
+- The sounds are converted once while loading, on an A500 in about 0.7 seconds per second of sound (11 kHz).
+- The mixer is in two extra object files, `paulaframe_mixer.o` and `paulaframe_os_mixer.o`, with an example in `mixer.c`. If you do
+  not need it, there is nothing to update: the other twelve object files are the same as in 0.2.4.
+
+[PF-Mix-0.3.0.zip](PF-Mix-0.3.0.zip) lets you hear the difference and measures it on your Amiga. Double-click `PFMix`, or boot from
+`PF_MIX.adf` (Kickstart 1.3, 1 MB of memory).
 
 If your Amiga has a network or sound card, please replace 0.2.1. Since 0.2.3 the driver of such a card gets its interrupt (6)
 while the player owns the hardware, before that the program could stand still.
@@ -121,7 +142,7 @@ Built with vasm, vlink and vbcc. Thanks to their authors.
 
 ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele und Demos.
 
-**Herunterladen: [PaulaFrame-0.2.4.zip](PaulaFrame-0.2.4.zip)**, Anleitung in `LIESMICH.txt`, alle Aufrufe in `REFERENZ.txt`.
+**Herunterladen: [PaulaFrame-0.3.0.zip](PaulaFrame-0.3.0.zip)**, Anleitung in `LIESMICH.txt`, alle Aufrufe in `REFERENZ.txt`.
 
 - Bietet die Aufrufe von ptplayer 6.4 mit denselben Registern. Ein Programm wechselt, indem es eine andere Objektdatei linkt.
 - Enthält keinen Code von ptplayer. Der Player ist neu in 68000-Assembler geschrieben, nach dem öffentlichen Handbuch und dem
@@ -132,10 +153,14 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
   [Issue](https://github.com/Foxxxxman/pfplayer/issues).
 - Läuft mit und ohne AmigaOS. Beispiele in C (vbcc und gcc) und Assembler liegen bei.
 - Dazu PFPlay, ein kleines Abspielprogramm für Workbench und Shell, und eine Diskette, die auf A500 und A1200 bootet.
-- Neu in 0.2.4: Mit vielen Soundeffekten kostet das teuerste einzelne Bild weniger Rechenzeit, im Emulator auf A500 und A1200
-  11 bis 19 % weniger mit 200 Effekten je Sekunde. Noten, die gerade ein Effekt verdeckt, werden erst ausgerechnet, wenn sie
-  gebraucht werden. Ein seltener Fehler bei der Wahl der Stimme ist behoben. Der Code ist rund 3 KB größer, die Aufrufe bleiben
-  gleich. Mit einer Netzwerk- oder Soundkarte bitte 0.2.1 ersetzen (seit 0.2.3 bekommt ihr Treiber Interrupt 6 weiter).
+- **Neu in 0.3.0: Effektmischer.** Bis zu vier Soundeffekte klingen zugleich auf einer Stimme, gestartet mit denselben Aufrufen
+  wie bisher. In PF-Mix mit rund 8 Effekten je Sekunde klangen ohne Mischer 63 von 92 Effekten nicht bis zum Ende, mit Mischer
+  alle 92 (Emulator). Das kostet Rechenzeit, im Mittel zusammen mit der Musik: echter A4000 mit 68060 0,7 statt 0,4 %, A1200 3,1
+  statt 1,5 %, A500 6,6 statt 3,1 % (beide Emulator, 11 kHz). Gemischte Effekte sind etwas leiser und kommen alle von derselben
+  Seite. Der Mischer steckt in zwei zusätzlichen Objektdateien, die übrigen zwölf sind seit 0.2.4 unverändert.
+- **Hörprobe: [PF-Mix-0.3.0.zip](PF-Mix-0.3.0.zip)** macht den Unterschied hörbar und misst ihn. `PFMix` doppelt anklicken oder mit
+  `PF_MIX.adf` starten (Kickstart 1.3, 1 MB Speicher).
+- Mit einer Netzwerk- oder Soundkarte bitte 0.2.1 ersetzen (seit 0.2.3 bekommt ihr Treiber Interrupt 6 weiter).
 - Der Quelltext des Players ist im Moment nicht dabei.
 - Noch keine 1.0. Oben stehen Messwerte von einem echten A4000 mit 68060, einem echten A1200 mit 68040
   und aus dem Emulator (A500, A1200). Rückmeldungen von
