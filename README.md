@@ -35,6 +35,8 @@ What it costs, average share of a PAL frame in percent, music and effects togeth
 | | music only | effects as before | mixed, 11 kHz | mixed, 22 kHz |
 |---|---:|---:|---:|---:|
 | A4000 with 68060, real | 0.29 | 0.38 | 0.71 | 1.12 |
+| A1200 with 68040, 50 MHz, real | 0.11 | 0.15 | 0.51 | 0.80 |
+| A1200 with 68040, 25 MHz, real | 0.17 | 0.26 | 0.79 | 1.20 |
 | A1200, 68020, without Fast RAM, emulator | 1.09 | 1.50 | 3.15 | 4.01 |
 | A500, 68000, emulator | 2.10 | 3.05 | 6.60 | 8.60 |
 
@@ -47,6 +49,24 @@ What it costs, average share of a PAL frame in percent, music and effects togeth
 
 [PF-Mix-0.3.0.zip](PF-Mix-0.3.0.zip) lets you hear the difference and measures it on your Amiga. Double-click `PFMix`, or boot from
 `PF_MIX.adf` (Kickstart 1.3, 1 MB of memory).
+
+### Using the mixer
+
+The mixer mixes sound effects with each other, not with the music. While an effect plays on its voice, the music is silent there.
+The other three voices are not touched.
+
+- **Off by default.** Without a call to `pf_mixer` everything works as before. The other object files do not contain the mixer.
+- **On:** `pf_mixer(CUSTOM, ring, -1, 4);` with 1024 bytes of Chip RAM for `ring`, up to 4 effects at once, 11 kHz. A game can check
+  the CPU at the start and leave this call out on slow machines. A voice from 0 to 3 instead of -1 always uses this voice.
+- **Off again:** `pf_mixer(CUSTOM, 0, 0, 0);`
+- **For each effect:** only effects converted with `pf_prepare` are mixed. All others play on a voice of their own. Converted effects
+  are silent without the mixer, so keep the original as well if your game should support both.
+- **Loop and effects on one voice:** `pf_prepare(&engine, room, 1);` and `mt_loopfx(CUSTOM, &engine);`. The loop takes one of the
+  four places. Give it a higher priority than the other effects, otherwise a new effect can replace it when all places are taken.
+- **Volume:** with 4 places each effect has a quarter of the loudness of a voice, with 2 places half. Set the volume higher before
+  `pf_prepare`, up to 255.
+
+CPU time is only needed while a mixed effect plays, with a loop as long as it runs. All details are in `REFERENCE.txt`.
 
 If your Amiga has a network or sound card, please replace 0.2.1. Since 0.2.3 the driver of such a card gets its interrupt (6)
 while the player owns the hardware, before that the program could stand still.
@@ -160,6 +180,12 @@ ProTracker-Module und Soundeffekte auf dem Amiga, ab 68000, für eigene Spiele u
   statt 1,5 %, A500 6,6 statt 3,1 % (beide Emulator, 11 kHz). Gemischte Effekte sind etwas leiser und kommen alle von derselben
   Seite. Umgerechnete Klänge dürfen im Fast-RAM liegen, der Mischer selbst braucht nur 1 KB Chip-RAM, bei 22 kHz 2 KB.
   Der Mischer steckt in zwei zusätzlichen Objektdateien, die übrigen zwölf sind seit 0.2.4 unverändert.
+- **Mischer benutzen:** Er mischt Effekte untereinander, nicht mit der Musik. Solange ein Effekt auf seiner Stimme klingt, schweigt
+  die Musik dort, die anderen drei Stimmen bleiben unberührt. Ohne Aufruf ist er aus. Einschalten mit
+  `pf_mixer(CUSTOM, ring, -1, 4);` (`ring`: 1024 Byte Chip-RAM), ausschalten mit `pf_mixer(CUSTOM, 0, 0, 0);`. Gemischt werden nur
+  Effekte, die mit `pf_prepare` umgerechnet sind, und ohne Mischer bleiben diese stumm. Auch eine Schleife passt dazu:
+  `pf_prepare(&motor, platz, 1);` und `mt_loopfx(CUSTOM, &motor);`. Sie braucht eine höhere Priorität als die übrigen Effekte, sonst
+  kann ein neuer Effekt sie verdrängen. Alles Weitere steht in `REFERENZ.txt`.
 - **Hörprobe: [PF-Mix-0.3.0.zip](PF-Mix-0.3.0.zip)** macht den Unterschied hörbar und misst ihn. `PFMix` doppelt anklicken oder mit
   `PF_MIX.adf` starten (Kickstart 1.3, 1 MB Speicher).
 - Mit einer Netzwerk- oder Soundkarte bitte 0.2.1 ersetzen (seit 0.2.3 bekommt ihr Treiber Interrupt 6 weiter).
